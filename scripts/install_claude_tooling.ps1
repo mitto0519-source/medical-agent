@@ -115,6 +115,8 @@ Invoke-Step 'Serena MCP (serena-agent 2.1.0)' {
 }
 
 Invoke-Step 'Chrome DevTools MCP 1.14.0' {
+    # 첫 실행 때 npx 다운로드로 MCP 시작이 시간 초과되지 않게 패키지를 미리 받아 둔다
+    Invoke-NativeQuiet npx @('-y', 'chrome-devtools-mcp@1.14.0', '--help')
     Invoke-NativeQuiet claude @('mcp', 'remove', '-s', 'user', 'chrome-devtools')
     # Windows에서 npx 기반 MCP 서버는 cmd /c 로 감싸야 한다
     Invoke-Native claude @('mcp', 'add', '-s', 'user', 'chrome-devtools', '--', 'cmd', '/c', 'npx', '-y',
